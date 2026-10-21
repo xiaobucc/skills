@@ -2,6 +2,13 @@
 
 这是一个可持续扩展的 Agent Skills 仓库。每项 skill 独立维护在 `skills/<skill-name>/SKILL.md`，项目通过复制、子模块或其他分发方式安装所需的 skill。
 
+
+## 仓库维护
+
+仓库根目录的 `AGENTS.md` 是维护本仓库的工作规范，涵盖新建 Skill、从项目提炼通用 Skill、质量检查、敏感信息与项目边界处理。新增或修改 Skill 前应先读取并遵守该文件。
+
+每项 Skill 应以 `skills/<skill-name>/SKILL.md` 为入口；完成新增或实质性修改后，应同步检查本 README 的索引、安装说明和相关模板。
+
 ## 当前 skills
 
 - `model-escalation-guard`：软件开发中识别高风险决策、反复排查无进展、根因不明和修改范围失控；先触发模型升级与交接，若升级后仍无法推进，则转入终局阻塞报告、证据补齐和人工接管流程。
