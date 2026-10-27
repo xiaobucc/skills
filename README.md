@@ -2,7 +2,7 @@
 
 可按项目需要选装的 Agent Skills 仓库。每个 Skill 解决一类重复任务，不把某个项目的业务规则、机器地址或工具假设复制到所有项目。
 
-**项目开始时先看下面的选型表：不必全装，也不必每次把全部 Skill 都加载进上下文。** 当前共 8 项：原有风险守卫 + 7 项通用流程。
+**项目开始时先看下面的选型表：不必全装，也不必每次把全部 Skill 都加载进上下文。** 当前共 9 项：原有风险守卫 + 7 项通用流程 + 1 项前端实现模式库。
 
 ## 1. 每个 Skill 适合什么场景
 
@@ -16,6 +16,7 @@
 | [safe-external-api-operator](<skills/safe-external-api-operator/SKILL.md>) | 经常通过 API/CLI/MCP 管理外部平台、资源或运维系统 | “查资源”“批量创建测试对象”“调用管理接口” | 授权范围内的操作记录、业务结果与恢复信息 | 只开发本地接口而不操作外部系统时可不装；不绕过权限 |
 | [browser-release-smoke](<skills/browser-release-smoke/SKILL.md>) | 有 Web 页面和浏览器用户流程，需要发布/升级验收 | “验一下新版本”“页面没反应”“跑核心页面冒烟” | 绑定目标版本的逐项通过/失败/跳过与截图/网络证据 | 无 Web UI 不装；不替代固定 CI E2E，不默认发消息、写库或调用付费模型 |
 | [api-contract-source-of-truth](<skills/api-contract-source-of-truth/SKILL.md>) | 提供/消费 API、维护 OpenAPI/IDL/共享 schema，或多端协同 | “新增接口”“字段不一致”“这次是否破坏兼容” | 来源判定、契约差异、兼容性分析与同步清单 | 无接口边界的项目可不装；只查询一个明确接口时不必做全面契约审计 |
+| [frontend-ui-patterns](<skills/frontend-ui-patterns/SKILL.md>) | 有 Web 前端交互实现需求、希望复用已沉淀交互模式与踩坑经验的项目 | “内容区要能像对话应用那样拖边缘调宽”“侧栏可拖宽”“两栏比例可调”；新增/改进已收录的前端模式 | 按基座流程侦察 → 选模式实现 → 浏览器行为验收；示例代码与经验清单 | 纯后端、纯样式微调、项目已有可复用同类组件时不用；不替代项目设计系统 |
 
 ## 2. 项目启动时怎么选
 
@@ -24,7 +25,7 @@
 1. **要改代码或配置吗？** 通常选 [变更验证](<skills/evidence-driven-change-verification/SKILL.md>)；希望持续识别风险停滞时加 [风险守卫](<skills/model-escalation-guard/SKILL.md>)。
 2. **会跨会话继续吗？** 加 [上下文记忆](<skills/project-context-memory/SKILL.md>)。
 3. **有需求基线、决策或长期文档吗？** 加 [文档治理](<skills/project-document-governance/SKILL.md>)。
-4. **有 Web UI 或 API 吗？** 分别加 [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>)、[API 契约](<skills/api-contract-source-of-truth/SKILL.md>)。
+4. **有 Web UI 或 API 吗？** 分别加 [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>)、[API 契约](<skills/api-contract-source-of-truth/SKILL.md>)；要实现交互型前端组件时加 [前端 UI 模式](<skills/frontend-ui-patterns/SKILL.md>)。
 5. **要让 Agent 实际操作外部资源吗？** 加 [安全 API 操作](<skills/safe-external-api-operator/SKILL.md>)；安装不等于授予生产写权限。
 6. **要定期汇报吗？** 加 [工作汇报](<skills/evidence-based-work-report/SKILL.md>)。
 
@@ -36,8 +37,8 @@
 | --- | --- | --- | --- |
 | 一次性 CLI / 自动化脚本 / 小型库 | [变更验证](<skills/evidence-driven-change-verification/SKILL.md>)；高风险时加 [守卫](<skills/model-escalation-guard/SKILL.md>) | 跨会话用 [记忆](<skills/project-context-memory/SKILL.md>)；操作外部平台用 [API 操作](<skills/safe-external-api-operator/SKILL.md>) | 浏览器冒烟；无长期文档时不装文档治理 |
 | 长期后端服务 / 多服务系统 | [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [守卫](<skills/model-escalation-guard/SKILL.md>) + [API 契约](<skills/api-contract-source-of-truth/SKILL.md>) + [记忆](<skills/project-context-memory/SKILL.md>) + [文档](<skills/project-document-governance/SKILL.md>) | [汇报](<skills/evidence-based-work-report/SKILL.md>)、[API 操作](<skills/safe-external-api-operator/SKILL.md>) | 无页面时不装浏览器冒烟 |
-| Web 全栈产品 / 管理后台 | [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [守卫](<skills/model-escalation-guard/SKILL.md>) + [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>) + [API 契约](<skills/api-contract-source-of-truth/SKILL.md>) | 长期开发加 [记忆](<skills/project-context-memory/SKILL.md>)、[文档](<skills/project-document-governance/SKILL.md>)；按职责加 [API 操作](<skills/safe-external-api-operator/SKILL.md>)、[汇报](<skills/evidence-based-work-report/SKILL.md>) | 不做远端资源管理时不装 API 操作 |
-| 静态网站 / 纯展示前端 | [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>) | 长期迭代加 [记忆](<skills/project-context-memory/SKILL.md>)；涉及真实后端再加 [契约](<skills/api-contract-source-of-truth/SKILL.md>) | 无 API 时不装两项 API Skill |
+| Web 全栈产品 / 管理后台 | [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [守卫](<skills/model-escalation-guard/SKILL.md>) + [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>) + [API 契约](<skills/api-contract-source-of-truth/SKILL.md>) | 长期开发加 [记忆](<skills/project-context-memory/SKILL.md>)、[文档](<skills/project-document-governance/SKILL.md>)；按职责加 [API 操作](<skills/safe-external-api-operator/SKILL.md>)、[汇报](<skills/evidence-based-work-report/SKILL.md>)；实现交互组件时加 [前端 UI 模式](<skills/frontend-ui-patterns/SKILL.md>) | 不做远端资源管理时不装 API 操作 |
+| 静态网站 / 纯展示前端 | [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>) | 长期迭代加 [记忆](<skills/project-context-memory/SKILL.md>)；涉及真实后端再加 [契约](<skills/api-contract-source-of-truth/SKILL.md>)；实现交互组件时加 [前端 UI 模式](<skills/frontend-ui-patterns/SKILL.md>) | 无 API 时不装两项 API Skill |
 | 运维自动化 / 平台资源管理 | [守卫](<skills/model-escalation-guard/SKILL.md>) + [验证](<skills/evidence-driven-change-verification/SKILL.md>) + [API 操作](<skills/safe-external-api-operator/SKILL.md>) | 有版本差异加 [契约](<skills/api-contract-source-of-truth/SKILL.md>)；长期维护加 [文档](<skills/project-document-governance/SKILL.md>)、[记忆](<skills/project-context-memory/SKILL.md>) | 不验 Web 页面时不装浏览器冒烟 |
 | 文档 / 方案 / 研究协作 | [文档治理](<skills/project-document-governance/SKILL.md>) + [上下文记忆](<skills/project-context-memory/SKILL.md>) | 定期对外汇报加 [工作汇报](<skills/evidence-based-work-report/SKILL.md>) | 无代码、页面和接口时不装对应工程类 Skill |
 
@@ -47,6 +48,7 @@
 - **[工作汇报](<skills/evidence-based-work-report/SKILL.md>) vs [上下文记忆](<skills/project-context-memory/SKILL.md>)：** 前者按时间范围面向读者汇总，只读取证；后者面向下一位执行者恢复现场，获准才写记忆。汇报不是自动保存上下文。
 - **[变更验证](<skills/evidence-driven-change-verification/SKILL.md>) vs [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>)：** 前者选验证层级并汇总结果；后者专门提供浏览器真实交互证据。已有 E2E 可以复用，不重复建套件。
 - **[安全 API 操作](<skills/safe-external-api-operator/SKILL.md>) vs [API 契约](<skills/api-contract-source-of-truth/SKILL.md>)：** 前者关注“能否安全操作、如何确认结果”；后者关注“接口究竟是什么、变化是否兼容”。普通查询只需操作流程，契约有漂移或要改字段时再组合。
+- **[前端 UI 模式](<skills/frontend-ui-patterns/SKILL.md>) vs [浏览器冒烟](<skills/browser-release-smoke/SKILL.md>)：** 前者负责**实现**某类交互（规格、示例代码、经验清单与该交互的行为用例）；后者负责发布后对已运行应用做探索式验收。实现完成后的上线验收仍走浏览器冒烟。
 - **[风险守卫](<skills/model-escalation-guard/SKILL.md>)：** 横切以上工程流程，只有条件成立才暂停。升级后仍无进展时转人工接管/证据补齐，不无限推荐切换模型。
 
 组合示例：修改公开 API 时先确定契约 → 在授权范围实现 → 按风险验证 → 若页面受影响再做浏览器冒烟 → 获准后更新文档/记忆 → 用户需要时生成汇报。**这些步骤不会自动赋予提交、推送、部署、发送消息或生产数据写入权限。**

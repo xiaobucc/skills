@@ -16,6 +16,7 @@
 | `safe-external-api-operator` | 通过 API/CLI/MCP 查询或管理外部资源 | 目标环境判定：`<配置来源>`；写操作审批：`<规则或负责人>` |
 | `browser-release-smoke` | Web 发布/升级验收、界面异常排查 | 入口/版本证据：`<来源>`；测试账号：`<受保护变量名>`；证据目录：`<gitignore 路径>` |
 | `evidence-based-work-report` | 日报、周报、阶段汇报 | 时区：`<时区或项目约定>`；证据仓库/任务系统：`<位置>` |
+| `frontend-ui-patterns` | 实现/修改交互型前端组件（如隐式边缘拖拽调宽） | 设计令牌：`<样式/令牌入口>`；偏好存储：`<store 路径>`；浏览器验收命令：`<命令>` |
 
 ### 调用路由
 
@@ -24,7 +25,8 @@
 3. **需求、架构或文档决定：** 调用 `project-document-governance`；改变已确认基线、PRD、ADR 或用户可见文案前先请求授权。
 4. **API 设计、字段或兼容性改动：** 先调用 `api-contract-source-of-truth` 判定当前契约来源；如果还要实际调远端 API，再调用 `safe-external-api-operator`。
 5. **发布后的 Web 验收：** 调用 `browser-release-smoke`；共享或生产环境默认只读，模型调用、写库、发消息或计费请求必须另获批准。
-6. **向外汇报：** 调用 `evidence-based-work-report`；只陈述有证据的实现、验证、提交、部署和阻塞状态。
+6. **前端交互实现：** 调用 `frontend-ui-patterns`，先确认“页面 × 区域”作用对象，再按已收录模式实现，并用真实浏览器断言行为；新踩到的坑回写到该 Skill 的模式文档。
+7. **向外汇报：** 调用 `evidence-based-work-report`；只陈述有证据的实现、验证、提交、部署和阻塞状态。
 
 ### 操作边界
 

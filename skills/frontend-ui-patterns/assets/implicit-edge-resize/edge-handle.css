@@ -1,0 +1,60 @@
+/*
+ * 隐式边缘的视觉（与框架无关）：命中区本身透明，柔光线画在 ::after 上。
+ * - 空闲：opacity 0（必须是显式透明度，不要靠透明背景色“看起来不可见”）
+ * - 悬停：在指针高度（--edge-y，由 pointermove 写入）显示两端渐隐的短线
+ * - 聚焦 / 拖动：换强调色
+ * 颜色变量请映射到项目令牌：--edge-line（悬停色）、--edge-accent（聚焦/拖动色）。
+ */
+.edge-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.edge-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--edge-y, 50%) - 48px),
+    var(--edge-line, #c3ccdb) calc(var(--edge-y, 50%) - 12px),
+    var(--edge-line, #c3ccdb) calc(var(--edge-y, 50%) + 12px),
+    transparent calc(var(--edge-y, 50%) + 48px)
+  );
+}
+
+.edge-handle:hover::after,
+.edge-handle:focus-visible::after,
+.edge-handle[data-dragging]::after {
+  opacity: 1;
+}
+
+.edge-handle:focus-visible::after,
+.edge-handle[data-dragging]::after {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--edge-y, 50%) - 48px),
+    var(--edge-accent, #3f5ce6) calc(var(--edge-y, 50%) - 12px),
+    var(--edge-accent, #3f5ce6) calc(var(--edge-y, 50%) + 12px),
+    transparent calc(var(--edge-y, 50%) + 48px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-handle::after {
+    transition: none;
+  }
+}
